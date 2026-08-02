@@ -1,7 +1,7 @@
 {
   "name": "reveal.js-cycle",
   "version": "1.0.0",
-  "description": "Show a closed cycle instead of a linear sequence — the nursing process, feedback loops, vicious circles. Stations advance as native reveal.js fragments; dots and typography match reveal.js-hotspot and reveal.js-sequence, so the plugins read as one system.",
+  "description": "Show a closed cycle instead of a linear sequence — the nursing process, feedback loops, vicious circles. Stations advance as native reveal.js fragments, and the entire loop stays visible.",
   "keywords": ["reveal","reveal.js","reveal-plugin","plugin","cycle","loop","circular","process","feedback","teaching","training","presentation"],
   "homepage": "https://github.com/florianloyns/reveal.js-cycle",
   "repository": { "type": "git", "url": "https://github.com/florianloyns/reveal.js-cycle.git" },
