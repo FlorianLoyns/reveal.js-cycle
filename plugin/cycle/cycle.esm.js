@@ -1,48 +1,50 @@
-/*****************************************************************
- * Cycle – Kreisläufe und Regelkreise für reveal.js (eigenständig)
+/*!
+ * reveal.js-cycle 1.0.0
+ * Show a closed cycle instead of a linear sequence — the nursing process,
+ * feedback loops, vicious circles. The round counterpart to reveal.js-sequence:
+ * the whole loop stays visible, stations advance as native reveal fragments.
+ * Dots and typography follow reveal.js-hotspot and reveal.js-sequence.
+ * Zeigt geschlossene Kreislaeufe statt gerader Ablaeufe — das runde Gegenstueck
+ * zu reveal.js-sequence.
+ * @author  Florian Loyns
+ * @license MIT
  *
- * Das runde Gegenstück zu reveal.js-sequence: Wo die Sequenz einen Ablauf von
- * Anfang bis Ende zeigt, zeigt Cycle einen geschlossenen Kreis. Der Unterschied
- * ist keine Layout-Laune, sondern eine andere Aussage – der Kreis kehrt zurück
- * und hört nicht auf: Pflegeprozess, Herz-Kreislauf, Regelkreise, Teufelskreise.
- *
- * Bewusst dieselbe Bildsprache wie die Geschwister-Plugins: die Stationen sind
- * Punkte im Stil von reveal.js-hotspot, der Text daneben ist reine Typografie
- * wie in reveal.js-sequence – keine Kästen, Farbe bleibt für Bedeutung.
- *
- *   <div class="cycle" data-label="Der Pflegeprozess"
- *        data-sub="sechs Phasen · ein Kreis"
- *        data-loop="ein erreichtes Ziel wird zur Ressource">
+ *   <div class="cycle" data-label="The nursing process"
+ *        data-sub="six phases · one circle"
+ *        data-loop="and round again — a met goal becomes a resource">
  *     <div class="step">
- *       <div class="t">Informationen sammeln</div>
- *       <div class="d">Was ist?</div>
+ *       <div class="t">Assess</div>
+ *       <div class="d">What is going on?</div>
  *     </div>
  *     …
  *   </div>
  *
- * Titel je Station:  .t  oder h3/h4/h5  oder data-title
- * Leitfrage/Text:    .d  oder alles Übrige   (optional)
+ * Title per station:  .t  or h3/h4/h5  or data-title
+ * Lead / text:        .d  or everything else in the step   (optional)
  *
- * Attribute am Container:
- *   data-label   Text in der Mitte (groß)
- *   data-kick    kleiner Vorspann darüber (z. B. „der")
- *   data-sub     kleiner Zusatz darunter
- *   data-loop    Hinweis unter dem Kreis (die Rückführung)
- *   data-mode    "fokus" (Vorgabe) · "aufbau" · "statisch"
- *   data-start   Gradzahl, bei der Station 1 sitzt (Vorgabe -90, oben)
+ * Container attributes:
+ *   data-label   text in the hub (centre)
+ *   data-kick    small kicker above the label (e.g. "the")
+ *   data-sub     small line below the label
+ *   data-loop    note under the circle (the return from the last station)
+ *   data-mode    "focus" (default) · "build" · "static"
+ *   data-start   angle where station 1 sits (default -90, i.e. top)
  *
- * Weitergeschaltet wird über native reveal-Fragmente: ein Klick, eine Station.
- * Registrieren:  plugins: [ ..., RevealCycle ]
- * Optional:  Reveal.initialize({ cycle:{ accent, active, tief, muted, line, flow } })
+ * Stations advance as native reveal fragments: one click, one station. Arrow
+ * keys, the remote, the speaker view and the URL keep working. In print the
+ * whole circle is shown at once.
  *
- * Markenfrei, ohne Abhängigkeiten.
- *****************************************************************/
+ * Register:  plugins: [ ..., RevealCycle ]
+ * Optional:  Reveal.initialize({ cycle:{ accent, active, deep, muted, line, flow } })
+ *
+ * Brand-free, no dependencies.
+ */
 'use strict';
 
-  // Punkt- und Textmaße orientieren sich 1:1 an reveal.js-hotspot / -sequence,
-  // damit die Plugins nebeneinander wie aus einem Guss wirken.
-  var DOT = 27;        // Punktdurchmesser (hotspot: dot 18 × 1.45 bei Nummern)
-  var GAP = 12;        // Abstand Punkt → Text
+  // Dot and text sizes follow reveal.js-hotspot / -sequence, so the plugins
+  // sit next to each other as one system.
+  var DOT = 27;        // dot diameter (hotspot: dot 18 × 1.45 with numbers)
+  var GAP = 12;        // gap between dot and text
 
   function injectCSS(o) {
     if (document.getElementById('cycle-css')) return;
@@ -52,22 +54,22 @@
     + ".reveal .cyc-stage{position:relative;margin:auto;overflow:visible;height:100%;aspect-ratio:1/1}"
     + ".reveal .cyc-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}"
 
-      /* Nabe: reine Typografie, kein Kasten – der freie Raum im Ring trägt den Namen */
+      /* Hub: plain typography, no box — the free space inside the ring carries the name */
     + ".reveal .cyc-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);"
       + "text-align:center;pointer-events:none;max-width:34%}"
     + ".reveal .cyc-hub .kick{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;"
       + "text-transform:uppercase;color:" + o.muted + ";margin-bottom:2px}"
-    + ".reveal .cyc-hub .lab{display:block;font-size:26px;font-weight:800;line-height:1.08;color:" + o.tief + ";"
+    + ".reveal .cyc-hub .lab{display:block;font-size:26px;font-weight:800;line-height:1.08;color:" + o.deep + ";"
       + "overflow-wrap:break-word;hyphens:auto}"
     + ".reveal .cyc-hub .sub{display:block;font-size:13.5px;color:" + o.muted + ";margin-top:6px;line-height:1.25}"
 
-      /* Punkt – exakt der hotspot-Look: gefüllt, weißer Ring, feiner Schatten */
+      /* Dot — the hotspot look: filled, white ring, soft shadow */
     + ".reveal .cyc-dot{position:absolute;transform:translate(-50%,-50%);width:" + DOT + "px;height:" + DOT + "px;"
       + "border-radius:50%;background:" + o.accent + ";box-shadow:0 0 0 4px #fff,0 1px 6px rgba(0,0,0,.30);"
       + "display:flex;align-items:center;justify-content:center;color:#fff;font-size:" + Math.round(DOT * .56) + "px;"
       + "font-weight:800;line-height:1;z-index:3;transition:transform .18s ease,background .18s ease,opacity .22s}"
 
-      /* Text daneben – reine Typografie wie im Ablauf: Titel trägt, Leitfrage ruht */
+      /* Text beside the dot — plain typography like the sequence: title carries, lead rests */
     + ".reveal .cyc-tx{position:absolute;z-index:2;transition:opacity .22s ease}"
     + ".reveal .cyc-tx .t{display:block;font-size:18px;font-weight:800;line-height:1.16;color:#0B1818}"
     + ".reveal .cyc-tx .d{display:block;font-size:14px;font-weight:400;line-height:1.22;color:" + o.muted + ";margin-top:3px}"
@@ -76,20 +78,20 @@
     + ".reveal .cyc-tx[data-side=u]{transform:translate(-50%,calc(-100% - " + off + "px));text-align:center}"
     + ".reveal .cyc-tx[data-side=d]{transform:translate(-50%," + off + "px);text-align:center}"
 
-      /* Zustände – Klassen sitzen direkt auf Punkt und Text */
+      /* States */
     + ".reveal .cyc-dot.now{background:" + o.active + ";transform:translate(-50%,-50%) scale(1.18)}"
     + ".reveal .cyc-dot.dim{opacity:.3}"
     + ".reveal .cyc-tx.dim{opacity:.34}"
     + ".reveal .cyc-dot.off,.reveal .cyc-tx.off{opacity:0}"
 
-      /* Rückführungshinweis */
+      /* Loop note */
     + ".reveal .cyc-loop{position:absolute;left:50%;bottom:0;transform:translate(-50%,140%);"
       + "font-size:14.5px;font-style:italic;color:" + o.muted + ";white-space:nowrap;text-align:center}"
 
     + ".reveal .cyc-f{position:absolute;width:0;height:0;overflow:hidden;opacity:0 !important;visibility:hidden !important}"
-      /* Im Druck (?print-pdf) steht der Kreis vollständig da – kein Fokus, kein
-         halber Aufbau. Alle Stationen und Bögen voll sichtbar, keine Station
-         vergrößert. Ein Handout mit nur einer hervorgehobenen Phase wäre wertlos. */
+      /* In print (?print-pdf) the whole circle is shown — no focus, no half build.
+         Every station and arc fully visible, no station enlarged. A handout with
+         only one highlighted phase would be worthless. */
     + "@media print{.reveal .cyc-dot,.reveal .cyc-tx{opacity:1 !important}"
       + ".reveal .cyc-svg path{opacity:1 !important}"
       + ".reveal .cyc-dot.now{transform:translate(-50%,-50%) !important;background:" + o.accent + " !important}}"
@@ -125,7 +127,7 @@
       var o = {
         accent: c.accent || '#2C4A6E',
         active: c.active || '#203A58',
-        tief: c.tief || '#1E3452',
+        deep: c.deep || '#1E3452',
         muted: c.muted || '#6B7B7B',
         line: c.line || '#C7D2E0',
         flow: c.flow || '#AEBECF'
@@ -140,7 +142,7 @@
         return e;
       }
 
-      function seite(deg) {
+      function side(deg) {
         var c2 = Math.cos(deg * Math.PI / 180), s2 = Math.sin(deg * Math.PI / 180);
         if (c2 > 0.34) return 'r';
         if (c2 < -0.34) return 'l';
@@ -148,15 +150,15 @@
       }
 
       function build(host) {
-        // Doppel-Aufbau vermeiden – auch bei geklonten Folien im Druck, die den
-        // Marker nicht mitbringen, aber die fertige Bühne schon enthalten.
+        // Avoid a double build — including cloned print slides that carry no
+        // marker but already hold the finished stage.
         if (host.getAttribute('data-cyc-init') || host.querySelector('.cyc-stage')) return;
         host.setAttribute('data-cyc-init', '1');
 
         var steps = [].map.call(host.querySelectorAll(':scope > .step'), parse);
         if (steps.length < 3) return;
         var n = steps.length;
-        var mode = host.getAttribute('data-mode') || 'fokus';
+        var mode = host.getAttribute('data-mode') || 'focus';
         var startAttr = host.getAttribute('data-start');
         var start = (startAttr && !isNaN(parseFloat(startAttr))) ? parseFloat(startAttr) : -90;
 
@@ -166,10 +168,10 @@
         stage.className = 'cyc-stage';
         host.appendChild(stage);
 
-        var Rdot = n <= 4 ? 30 : (n <= 6 ? 33 : 35);   // Ring der Punkte (%)
-        var txtMax = n <= 4 ? 30 : 25;                  // Text-Breite (% der Buehne)
+        var Rdot = n <= 4 ? 30 : (n <= 6 ? 33 : 35);   // ring of dots (%)
+        var txtMax = n <= 4 ? 30 : 25;                  // text width (% of stage)
 
-        // --- SVG: der Ring als Bogenkette mit Pfeilspitzen zwischen den Punkten
+        // --- SVG: the ring as a chain of arcs with arrowheads between the dots
         var svg = svgEl('svg', { 'class': 'cyc-svg', viewBox: '0 0 100 100', preserveAspectRatio: 'xMidYMid meet' });
         var defs = svgEl('defs', {});
         var mkId = 'cyc-ah-' + all.length;
@@ -185,9 +187,8 @@
         }
 
         var seg = 360 / n;
-        // Winkel-Luecke am Punkt: der Punkt ist DOT breit, in viewBox-Einheiten grob
-        var gapDeg = Math.min(seg * 0.32, 15);
-        var boegen = [];
+        var gapDeg = Math.min(seg * 0.32, 15);   // gap at each dot
+        var arcs = [];
         for (var i = 0; i < n; i++) {
           var a0 = start + i * seg + gapDeg;
           var a1 = start + (i + 1) * seg - gapDeg;
@@ -199,10 +200,10 @@
             'marker-end': 'url(#' + mkId + ')'
           });
           svg.appendChild(path);
-          boegen.push(path);
+          arcs.push(path);
         }
 
-        // --- Nabe (reine Typografie)
+        // --- Hub (plain typography)
         var label = host.getAttribute('data-label');
         if (label) {
           var hubEl = d.createElement('div');
@@ -217,12 +218,12 @@
           stage.appendChild(hubEl);
         }
 
-        // --- Stationen: Punkt am Ring, Text radial nach aussen
+        // --- Stations: dot on the ring, text radially outward
         var stations = [];
         for (var j = 0; j < n; j++) {
           var deg = start + j * seg;
           var pos = pt(deg, Rdot);
-          var sd = seite(deg);
+          var sd = side(deg);
 
           var dot = d.createElement('span');
           dot.className = 'cyc-dot';
@@ -243,19 +244,19 @@
           stations.push({ dot: dot, tx: tx, side: sd });
         }
 
-        // Rückführungshinweis unter den Kreis – aber nur, wenn dort keine Station
-        // sitzt (bei gerader Stationszahl steht unten eine, das würde kollidieren).
+        // Loop note under the circle — only when no station sits at the bottom
+        // (with an even station count one does, which would collide).
         var loop = host.getAttribute('data-loop');
-        var untenFrei = !stations.some(function (st) { return st.side === 'd'; });
-        if (loop && untenFrei) {
+        var bottomFree = !stations.some(function (st) { return st.side === 'd'; });
+        if (loop && bottomFree) {
           var lp = d.createElement('div');
           lp.className = 'cyc-loop';
-          lp.textContent = 'und wieder von vorn – ' + loop;
+          lp.textContent = loop;
           stage.appendChild(lp);
         }
 
-        // Fragmente
-        var fragN = mode === 'statisch' ? 0 : (mode === 'aufbau' ? n - 1 : n);
+        // Fragments
+        var fragN = mode === 'static' ? 0 : (mode === 'build' ? n - 1 : n);
         var frags = [];
         for (var f = 0; f < fragN; f++) {
           var sp = d.createElement('span');
@@ -266,14 +267,14 @@
         }
 
         var cyc = { host: host, stage: stage, mode: mode, n: n,
-                    stations: stations, boegen: boegen, frags: frags,
+                    stations: stations, arcs: arcs, frags: frags,
                     txtMax: txtMax, cur: -1 };
         all.push(cyc);
         layout(cyc);
         render(cyc);
       }
 
-      // Buehne quadratisch halten, Nabe/Text an die Groesse binden
+      // Keep the stage square, bind hub/text sizes to it
       function layout(cyc) {
         var w = cyc.host.clientWidth, h = cyc.host.clientHeight;
         if (!w || !h) return;
@@ -284,7 +285,6 @@
         var tw = Math.round(size * cyc.txtMax / 100);
         cyc.stations.forEach(function (st) {
           st.tx.style.maxWidth = tw + 'px';
-          // oben/unten etwas schmaler und mittig – wirkt ruhiger
           if (st.side === 'u' || st.side === 'd') st.tx.style.maxWidth = Math.round(tw * 0.9) + 'px';
         });
 
@@ -292,6 +292,7 @@
         if (hub) {
           var lab = hub.querySelector('.lab');
           if (lab) {
+            // scale the label down until a long word fits, instead of breaking mid-word
             var fs = Math.max(15, Math.round(size * 0.052));
             lab.style.fontSize = fs + 'px';
             var guard = 0;
@@ -307,18 +308,18 @@
         for (var i = 0; i < n; i++) {
           var st = cyc.stations[i];
           var cls = '';
-          if (mode === 'aufbau') {
+          if (mode === 'build') {
             if (i > cur) cls = 'off';
             else if (i === cur) cls = 'now';
-          } else if (mode === 'fokus') {
+          } else if (mode === 'focus') {
             if (cur >= 0) cls = (i === cur) ? 'now' : 'dim';
           }
           setState(st, cls);
         }
-        for (var k = 0; k < cyc.boegen.length; k++) {
+        for (var k = 0; k < cyc.arcs.length; k++) {
           var show = true;
-          if (mode === 'aufbau') show = (k < cur);
-          cyc.boegen[k].style.opacity = show ? '1' : '0';
+          if (mode === 'build') show = (k < cur);
+          cyc.arcs[k].style.opacity = show ? '1' : '0';
         }
       }
 
@@ -334,7 +335,7 @@
           if (!cyc.frags.length) return;
           var shown = 0;
           cyc.frags.forEach(function (f) { if (f.classList.contains('visible')) shown++; });
-          var cur = cyc.mode === 'aufbau' ? shown : shown - 1;
+          var cur = cyc.mode === 'build' ? shown : shown - 1;
           if (cur !== cyc.cur) { cyc.cur = cur; render(cyc); }
         });
       }
@@ -354,8 +355,8 @@
         deck.on('resize', relayout);
         deck.on('fragmentshown', sync);
         deck.on('fragmenthidden', sync);
-        // Druck: reveal baut eigene Seiten – danach die Bühnen neu vermessen,
-        // damit der Kreis auf jedem Blatt in seiner Fläche sitzt.
+        // Print: reveal builds its own pages — re-measure the stages afterwards
+        // so each circle sits in its sheet.
         deck.on('pdf-ready', function () { run(); });
       }
 

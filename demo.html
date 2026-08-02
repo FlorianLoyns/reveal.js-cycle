@@ -1,35 +1,118 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="../_fonts/fonts.css"><link rel="stylesheet" href="../_reveal/dist/reset.css">
-<link rel="stylesheet" href="../_reveal/dist/reveal.css"><link rel="stylesheet" href="../_reveal/theme/cards.css">
-</head><body><div class="reveal"><div class="slides">
+<title>Cycle — Demo</title>
+<link rel="stylesheet" href="vendor/reveal.css">
+<link rel="stylesheet" href="vendor/theme/white.css">
+<style>
+  .reveal .controls{ color:#2C4A6E !important }
+  .reveal h1,.reveal h2,.reveal h3{ color:#2C4A6E; text-transform:none }
+  .reveal .lead{ font-size:.5em; color:#666 }
+  .reveal code{ background:#EDF1F5; padding:.1em .3em; border-radius:4px; font-size:.8em }
+  .reveal section{ text-align:left }
+  /* The ring slides get a flex column so the circle fills the space,
+     exactly as it does inside a real card layout. */
+  .reveal .slides section.ring{ height:672px; display:flex; flex-direction:column;
+    box-sizing:border-box; padding:22px 26px 6px; text-align:center }
+  .reveal section.ring h3{ font-size:1.25em; margin:0 0 4px; flex:0 0 auto }
+  .reveal section.ring .lead{ flex:0 0 auto; margin:0 auto 2px; max-width:88%; font-size:.4em; line-height:1.35 }
+  .reveal section.ring .cycle{ flex:1 1 auto; min-height:0 }
+</style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
 
-<section><div class="cardslide">
-<div class="s-top"><span class="s-label">Der Pflegeprozess</span></div>
-<h2>Sechs Schritte, die im Kreis laufen – nicht in einer Reihe.</h2>
-<div class="s-body">
-<div class="cycle" data-label="Pflege&shy;prozess" data-kick="der" data-sub="sechs Phasen · ein Kreis" data-loop="ein erreichtes Ziel wird zur Ressource" data-mode="fokus">
-<div class="step"><div class="t">Informationen sammeln</div><div class="d">Was ist?</div></div>
-<div class="step"><div class="t">Probleme &amp; Ressourcen</div><div class="d">Was trägt?</div></div>
-<div class="step"><div class="t">Pflegeziele festlegen</div><div class="d">Wohin?</div></div>
-<div class="step"><div class="t">Maßnahmen planen</div><div class="d">Wer, was, wie?</div></div>
-<div class="step"><div class="t">Durchführen</div><div class="d">So, wie geplant</div></div>
-<div class="step"><div class="t">Evaluieren</div><div class="d">Hat es gewirkt?</div></div>
-</div></div></div></section>
+    <!-- 1 · title -->
+    <section style="text-align:center">
+      <h2>Cycle</h2>
+      <p class="lead">A <strong>closed circle</strong> instead of a straight line — for the processes that come back.</p>
+      <p class="lead" style="font-size:.38em;color:#999">The round counterpart to reveal.js-sequence. Arrow keys step through it.</p>
+    </section>
 
-<section><div class="cardslide">
-<div class="s-top"><span class="s-label">Aufbau-Modus</span></div>
-<h2>Ein Regelkreis, Station für Station.</h2>
-<div class="s-body">
-<div class="cycle" data-label="Baro&shy;reflex" data-kick="der" data-sub="negative Rückkopplung" data-mode="aufbau">
-<div class="step"><div class="t">Blutdruck steigt</div></div>
-<div class="step"><div class="t">Barorezeptoren melden</div></div>
-<div class="step"><div class="t">Kreislaufzentrum</div><div class="d">reagiert</div></div>
-<div class="step"><div class="t">Herz &amp; Gefäße</div><div class="d">langsamer, weiter</div></div>
-<div class="step"><div class="t">Blutdruck sinkt</div></div>
-</div></div></div></section>
+    <!-- 2 · the core idea (focus) -->
+    <section class="ring">
+      <h3>Some processes return</h3>
+      <p class="lead">A bullet list would show all six phases at once and give them equal weight — and it would hide the one thing that matters: that they form a circle. Evaluation feeds back into assessment. The whole loop stays on screen while you light one station at a time.</p>
+      <div class="cycle" data-label="Nursing&shy;process" data-kick="the"
+           data-sub="six phases · one circle" data-mode="focus">
+        <div class="step"><div class="t">Assess</div><div class="d">What is going on?</div></div>
+        <div class="step"><div class="t">Diagnose</div><div class="d">Problems &amp; resources</div></div>
+        <div class="step"><div class="t">Set goals</div><div class="d">Where to?</div></div>
+        <div class="step"><div class="t">Plan</div><div class="d">Who, what, how?</div></div>
+        <div class="step"><div class="t">Implement</div><div class="d">As planned</div></div>
+        <div class="step"><div class="t">Evaluate</div><div class="d">Did it work?</div></div>
+      </div>
+    </section>
 
-</div></div>
-<script src="../_reveal/dist/reveal.js"></script><script src="plugin/cycle/cycle.js"></script>
-<script>Reveal.initialize({hash:false,controls:true,progress:true,plugins:[RevealCycle]});</script>
-</body></html>
+    <!-- 3 · the return note (focus, few stations so the loop line shows) -->
+    <section class="ring">
+      <h3>The note that closes the loop</h3>
+      <p class="lead">A cycle earns its shape from the return. Give it <code>data-loop</code> and the plugin writes that return under the circle — here the sentence that makes a vicious circle vicious. When a station sits at the bottom it steps aside for it.</p>
+      <div class="cycle" data-label="Vicious circle" data-kick="a"
+           data-sub="pain that feeds itself"
+           data-loop="…and the next step hurts even more" data-mode="focus">
+        <div class="step"><div class="t">Pain</div><div class="d">so movement stops</div></div>
+        <div class="step"><div class="t">Rest</div><div class="d">day after day</div></div>
+        <div class="step"><div class="t">Deconditioning</div><div class="d">muscles weaken</div></div>
+      </div>
+    </section>
+
+    <!-- 4 · build mode -->
+    <section class="ring">
+      <h3>Build — let the loop assemble itself</h3>
+      <p class="lead">Set <code>data-mode="build"</code> and the stations arrive one after another, the arrows growing with them. Right for a control loop, where the point is to watch cause turn into effect and effect close back onto cause. One click per station.</p>
+      <div class="cycle" data-label="Baro&shy;reflex" data-kick="the"
+           data-sub="negative feedback" data-mode="build">
+        <div class="step"><div class="t">Blood pressure rises</div></div>
+        <div class="step"><div class="t">Baroreceptors fire</div></div>
+        <div class="step"><div class="t">Control centre</div><div class="d">responds</div></div>
+        <div class="step"><div class="t">Heart &amp; vessels</div><div class="d">slower, wider</div></div>
+        <div class="step"><div class="t">Blood pressure falls</div></div>
+      </div>
+    </section>
+
+    <!-- 5 · static mode -->
+    <section class="ring">
+      <h3>Static — for the overview and the handout</h3>
+      <p class="lead">Set <code>data-mode="static"</code> and the whole circle simply stands there, with no stepping at all. For a summary slide, or a page that will be printed — where a build-up or a single lit station would only be in the way.</p>
+      <div class="cycle" data-label="PDCA" data-sub="continuous improvement" data-mode="static">
+        <div class="step"><div class="t">Plan</div><div class="d">set the goal</div></div>
+        <div class="step"><div class="t">Do</div><div class="d">try it out</div></div>
+        <div class="step"><div class="t">Check</div><div class="d">measure</div></div>
+        <div class="step"><div class="t">Act</div><div class="d">standardise</div></div>
+      </div>
+    </section>
+
+    <!-- 6 · the markup -->
+    <section>
+      <h3>Write the stations — that is all</h3>
+      <p class="lead">The title is <code>.t</code>, the lead question <code>.d</code>. The hub in the middle is <code>data-label</code>, with an optional <code>data-kick</code> above and <code>data-sub</code> below. Three to eight stations.</p>
+      <pre style="font-size:.36em"><code>&lt;div class="cycle" data-label="The nursing process"
+     data-kick="the" data-sub="six phases · one circle"
+     data-loop="a goal that is met becomes a resource"
+     data-mode="focus"&gt;
+  &lt;div class="step"&gt;&lt;div class="t"&gt;Assess&lt;/div&gt;&lt;div class="d"&gt;What is going on?&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="step"&gt;&lt;div class="t"&gt;Diagnose&lt;/div&gt;&lt;div class="d"&gt;Problems &amp;amp; resources&lt;/div&gt;&lt;/div&gt;
+  … three to eight stations …
+&lt;/div&gt;</code></pre>
+      <p class="lead" style="font-size:.36em">Each station is a native reveal fragment, so the remote, the speaker view, the URL index and printing all behave as they do everywhere else. In print the full circle is always shown.</p>
+    </section>
+
+  </div>
+</div>
+
+<footer style="position:fixed;left:0;right:0;bottom:6px;text-align:center;font-size:12px;font-family:system-ui,-apple-system,sans-serif;z-index:40;pointer-events:none;">
+  <a href="https://florianloyns.com/Impressum/" target="_blank" rel="noopener"
+     style="color:#8a99a8;text-decoration:none;pointer-events:auto;">Impressum</a>
+</footer>
+
+<script src="vendor/reveal.js"></script>
+<script src="plugin/cycle/cycle.js"></script>
+<script>
+  Reveal.initialize({ hash: true, plugins: [ RevealCycle ] });
+</script>
+</body>
+</html>

@@ -1,81 +1,119 @@
-# reveal.js-cycle
+# Reveal - Cycle
 
-Kreisläufe und Regelkreise für [reveal.js](https://revealjs.com) – das runde Gegenstück zu
-[reveal.js-sequence](https://github.com/FlorianLoyns/reveal.js-sequence).
+[![reveal.js plugin](https://img.shields.io/badge/reveal.js-plugin-2C4A6E.svg)](https://revealjs.com) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+Show a **closed cycle** instead of a straight line in [reveal.js](https://revealjs.com) — the nursing process, a control loop, a vicious circle. The stations advance **one at a time**, and the **whole loop stays visible** the entire time. The round counterpart to [reveal.js-sequence](https://github.com/florianloyns/reveal.js-sequence).
 
 [![Screenshot](screenshot.svg)](https://florianloyns.github.io/reveal.js-cycle/demo.html)
 
-Wo die Sequenz einen Ablauf von Anfang bis Ende zeigt, zeigt Cycle einen geschlossenen
-Kreis. Der Unterschied ist keine Layout-Laune, sondern eine andere Aussage: Der Kreis
-kehrt zurück und hört nicht auf – Pflegeprozess, Herz-Kreislauf, Regelkreise,
-Teufelskreise, PDCA. Aus wenigen Zeilen Markup wird ein sauberer, animierbarer Ring,
-der überall gleich aussieht und mit dem Finger am Smartboard bedienbar ist.
+**[Live demo](https://florianloyns.github.io/reveal.js-cycle/demo.html)**
 
-## Markup
+## Why
+
+Some processes do not end — they return. A straight line drawn from start to finish says the opposite of what the nursing process, the cardiac cycle or a PDCA loop actually mean, and bending a bar back onto itself with one long arrow always looks like an afterthought.
+
+A bullet list has the same problem the sequence plugin was built to fix, plus one more: it hides the shape. That these six steps *form a circle* — that evaluation feeds back into assessment — is the whole point, and a list cannot show it. Cycle draws the ring properly: the stations sit evenly on the circle, the arrows follow the arc, and the closed loop is on screen while you talk through it one station at a time.
+
+## Installation
+
+**Requires** reveal.js 4.2 or newer. Tested with reveal.js 5.x.
+
+Copy the `cycle` folder into your reveal.js `plugin/` folder — or install from npm.
+
+```console
+npm install reveal.js-cycle
+```
+
+## Setup
 
 ```html
-<div class="cycle" data-label="Der Pflegeprozess"
-     data-sub="sechs Phasen · ein Kreis"
-     data-loop="ein erreichtes Ziel wird zur Ressource">
-  <div class="step"><div class="t">Informationen sammeln</div><div class="d">Was ist?</div></div>
-  <div class="step"><div class="t">Probleme &amp; Ressourcen</div><div class="d">Was trägt?</div></div>
-  <div class="step"><div class="t">Pflegeziele festlegen</div><div class="d">Wohin?</div></div>
-  <div class="step"><div class="t">Maßnahmen planen</div><div class="d">Wer, was, wie?</div></div>
-  <div class="step"><div class="t">Durchführen</div><div class="d">So, wie geplant</div></div>
-  <div class="step"><div class="t">Evaluieren</div><div class="d">Hat es gewirkt?</div></div>
+<script src="dist/reveal.js"></script>
+<script src="plugin/cycle/cycle.js"></script>
+<script>
+  Reveal.initialize({ plugins: [ RevealCycle ] });
+</script>
+```
+
+**As a module**
+
+```html
+<script type="module">
+  import Reveal from './dist/reveal.esm.js';
+  import RevealCycle from './plugin/cycle/cycle.esm.js';
+  Reveal.initialize({ plugins: [ RevealCycle ] });
+</script>
+```
+
+## Usage
+
+Write the stations. The plugin places them on the ring and draws the arrows.
+
+```html
+<div class="cycle" data-label="The nursing process"
+     data-kick="the"
+     data-sub="six phases · one circle"
+     data-loop="a goal that is met becomes a resource">
+  <div class="step"><div class="t">Assess</div><div class="d">What is going on?</div></div>
+  <div class="step"><div class="t">Diagnose</div><div class="d">Problems &amp; resources</div></div>
+  <div class="step"><div class="t">Set goals</div><div class="d">Where to?</div></div>
+  <div class="step"><div class="t">Plan</div><div class="d">Who, what, how?</div></div>
+  <div class="step"><div class="t">Implement</div><div class="d">As planned</div></div>
+  <div class="step"><div class="t">Evaluate</div><div class="d">Did it work?</div></div>
 </div>
 ```
 
-Dieselben Konventionen wie in reveal.js-sequence: Titel als `.t` (oder `h3`–`h5` oder
-`data-title`), die Leitfrage/der Text als `.d` (oder alles Übrige). Drei bis acht
-Stationen; das Plugin ordnet sie selbst auf dem Ring an und zeichnet die Pfeile.
+The whole circle is on screen when the slide opens; each further station is a **native reveal fragment**. So the arrow keys, the remote, the speaker view, the URL fragment index and printing all behave exactly as they do everywhere else in your deck — the plugin adds no navigation of its own.
 
-## Attribute am Container
+Same conventions as reveal.js-sequence: the title is `.t` (or an `h3`/`h4`/`h5`, or `data-title`), the lead question is `.d` (or simply everything else in the step). Three to eight stations work well.
 
-| Attribut     | Wirkung                                                              |
-|--------------|---------------------------------------------------------------------|
-| `data-label` | Text in der Nabe (Mitte). Lange Wörter mit `&shy;` weich trennen.    |
-| `data-kick`  | kleiner Vorspann über dem Label (z. B. „der")                        |
-| `data-sub`   | kleiner Zusatz unter dem Label                                       |
-| `data-loop`  | Hinweis unter dem Kreis – die Rückführung von der letzten Station    |
-| `data-mode`  | `fokus` (Vorgabe) · `aufbau` · `statisch` (siehe unten)             |
-| `data-start` | Winkel, bei dem Station 1 sitzt (Vorgabe: `-90`, also oben)          |
+| Part | Written as | Required |
+|---|---|---|
+| Station title | `.t`, or `h3`/`h4`/`h5`, or `data-title` | no |
+| Lead question | `.d`, or simply everything else in the step | no |
+| Hub label | `data-label` on the cycle — break long words with `&shy;` | no |
+| Kicker | `data-kick` — a small line above the label | no |
+| Sub-line | `data-sub` — a small line below the label | no |
+| Return note | `data-loop` — shown under the circle when the bottom is free | no |
+| Start angle | `data-start` — where station 1 sits (default `-90`, top) | no |
 
-## Modi
+## Modes
 
-- **fokus** (Vorgabe) – der ganze Kreis steht sofort da (das ist die Aussage: „es ist
-  ein Kreis"), ein Klick hebt die jeweils nächste Station hervor, die anderen ruhen.
-  Zum schrittweisen Durchsprechen.
-- **aufbau** – die Stationen erscheinen eine nach der anderen, die Pfeile wachsen mit.
-  Für Spannungsaufbau und für Regelkreise.
-- **statisch** – alles sofort da, kein Weiterschalten. Für Übersicht und Handout.
+Set `data-mode` on the cycle:
 
-Weitergeschaltet wird über native reveal-Fragmente – ein Klick, eine Station. Damit
-funktionieren Fernbedienung, Referentenansicht und URL wie gewohnt. Im Druck steht der
-Kreis immer vollständig da.
+- **focus** (default) — the whole circle is there at once (that is the statement: *it is a circle*), and each click highlights the next station while the others rest. For talking through it step by step.
+- **build** — the stations appear one after another and the arrows grow with them. For building tension and for control loops.
+- **static** — everything at once, no stepping. For an overview or a handout.
 
-## Registrieren
+Whichever mode, printing and the overview always show the full circle: a handout with one visible station would be worthless.
 
-```js
-Reveal.initialize({ plugins: [ RevealCycle ] });
-```
-
-Optional die Farben an das eigene Theme anpassen:
+## Configuration
 
 ```js
 Reveal.initialize({
   cycle: {
-    accent: '#2C4A6E', tief: '#1E3452', muted: '#6B7B7B',
-    line: '#C7D2E0', hub: '#EEF2F7', flow: '#5B7FA3'
-  }
+    accent: '#2C4A6E',   // the station dots
+    active: '#203A58',   // the highlighted dot in focus mode
+    deep:   '#1E3452',   // the hub label
+    muted:  '#6B7B7B',   // kicker, sub-line and lead questions
+    line:   '#C7D2E0',   // faint guides
+    flow:   '#AEBECF'    // the arrows on the arc
+  },
+  plugins: [ RevealCycle ]
 });
 ```
 
-## Hinweise
+`data-mode` on a cycle beats the global setting.
 
-- Naben-Labels kurz halten (`Pflegeprozess`, `PDCA`, `Baroreflex`). Sehr lange Wörter
-  verkleinert das Plugin automatisch, bis sie hineinpassen – schöner ist ein knappes
-  Label mit `&shy;` an der gewünschten Trennstelle.
-- Die Stationstitel dürfen zweizeilig sein; die Leitfrage (`.d`) trägt den Rest.
+## Notes
 
-Markenfrei, ohne Abhängigkeiten. Eigenes CSS wird mitgebracht – kein Theme nötig.
+Deliberately quiet, and sized to sit next to [reveal.js-hotspot](https://github.com/florianloyns/reveal.js-hotspot) and reveal.js-sequence as one system: the same dots, the same restrained type, no boxes and no coloured fills. Keep hub labels short (`Nursing process`, `PDCA`, `Baroreflex`); very long words are shrunk automatically until they fit, but a short label with `&shy;` at the intended break point looks nicer.
+
+Respects `prefers-reduced-motion`. Without JavaScript the stations are plain readable blocks, so nothing is lost. Brand-free, no dependencies — its own CSS is included, no theme required.
+
+## Imprint
+
+Responsible: Florian Loyns — [imprint & privacy notice](https://florianloyns.com/Impressum/) (German)
+
+## License
+
+MIT — see [LICENSE](LICENSE). Built for [reveal.js](https://revealjs.com) by Hakim El Hattab.
