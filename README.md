@@ -110,6 +110,14 @@ Deliberately quiet, and sized to sit next to [reveal.js-hotspot](https://github.
 
 Respects `prefers-reduced-motion`. Without JavaScript the stations are plain readable blocks, so nothing is lost. Brand-free, no dependencies — its own CSS is included, no theme required.
 
+## Changelog
+
+**1.1.0** — Print detection unified across the plugin family: every print rule now applies both in the browser print dialog and in reveal’s `?print-pdf` view, so the on-screen preview looks like the PDF; the print view is recognised the same way everywhere (`?print-pdf` or `view: 'print'`). Station texts, hub and loop note print in the shared type scale (`--print-*`; nothing below 16 px apart from numbers and the kicker).
+
+**1.0.1** — In print the station dots keep only their white ring; the soft shadow ended up as a grey box in many PDF viewers and printers.
+
+**1.0.0** — initial release.
+
 ## Imprint
 
 Responsible: Florian Loyns — [imprint & privacy notice](https://florianloyns.com/Impressum/) (German)

@@ -1,5 +1,5 @@
 /*!
- * reveal.js-cycle 1.0.0
+ * reveal.js-cycle 1.1.0
  * Show a closed cycle instead of a linear sequence — the nursing process,
  * feedback loops, vicious circles. The round counterpart to reveal.js-sequence:
  * the whole loop stays visible, stations advance as native reveal fragments.
@@ -45,6 +45,23 @@
   (global = global || self, global.RevealCycle = factory());
 }(this, (function () {
   'use strict';
+
+  /* ---- Druck: überall gleich erkannt und gleich ausgegeben ----
+     reveal.js baut die Druckansicht mit ?print-pdf in der URL (oder view:'print'
+     in der Konfiguration) und setzt dann nur Klassen an <html>; @media print greift
+     erst im Druckdialog. Darum jede Druckregel zweimal: für den Druckdialog und
+     für die ?print-pdf-Ansicht – so sieht die Vorschau im Browser aus wie das PDF. */
+  function isPrintView(deck){
+    if (/(?:\?|&)print-pdf\b/i.test(window.location.search)) return true;
+    var c = deck && deck.getConfig ? deck.getConfig() : null;
+    return !!(c && c.view === 'print');
+  }
+  function printCSS(css){
+    var pdf = css.replace(/(^|\})([^{}]+)\{/g, function (m, vor, sel) {
+      return vor + sel.split(',').map(function (s) { return 'html.print-pdf ' + s.trim(); }).join(',') + '{';
+    });
+    return '@media print{' + css + '}' + pdf;
+  }
 
   // Dot and text sizes follow reveal.js-hotspot / -sequence, so the plugins
   // sit next to each other as one system.
@@ -97,9 +114,24 @@
       /* In print (?print-pdf) the whole circle is shown — no focus, no half build.
          Every station and arc fully visible, no station enlarged. A handout with
          only one highlighted phase would be worthless. */
-    + "@media print{.reveal .cyc-dot,.reveal .cyc-tx{opacity:1 !important}"
+      /* Im Druck steht der ganze Kreis da – kein Fokus, kein halber Aufbau; ein
+         Handout mit nur einer hervorgehobenen Phase wäre wertlos. Schriftgrößen
+         aus der gemeinsamen Druckskala (--print-*) des Themes, sonst die Werte
+         hinter dem Komma; nichts unter 16 px außer Kürzeln und Nummern. Weiche
+         Schatten legt Chrome im PDF als Rasterbild ab (dunkle Flecken in manchen
+         Betrachtern) – im Druck nur der weiße Ring. */
+    + printCSS(
+        ".reveal .cyc-dot,.reveal .cyc-tx{opacity:1 !important}"
       + ".reveal .cyc-svg path{opacity:1 !important}"
-      + ".reveal .cyc-dot.now{transform:translate(-50%,-50%) !important;background:" + o.accent + " !important}}"
+      + ".reveal .cyc-dot{box-shadow:0 0 0 4px #fff !important;font-size:var(--print-label,14px);"
+        + "-webkit-print-color-adjust:exact;print-color-adjust:exact}"
+      + ".reveal .cyc-dot.now{transform:translate(-50%,-50%) !important;background:" + o.accent + " !important}"
+      + ".reveal .cyc-tx .t{font-size:var(--print-body,19px);color:var(--print-ink,#0B1818)}"
+      + ".reveal .cyc-tx .d{font-size:var(--print-meta,16px);color:var(--print-muted," + o.muted + ")}"
+      + ".reveal .cyc-hub .kick{font-size:var(--print-label,14px)}"
+      + ".reveal .cyc-hub .sub{font-size:var(--print-meta,16px)}"
+      + ".reveal .cyc-loop{font-size:var(--print-meta,16px)}"
+    )
     + "@media (prefers-reduced-motion:reduce){.reveal .cyc-dot,.reveal .cyc-tx{transition:none}}";
     var s = document.createElement('style');
     s.id = 'cycle-css';
