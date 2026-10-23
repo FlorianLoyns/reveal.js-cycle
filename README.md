@@ -94,7 +94,7 @@ Reveal.initialize({
     accent: '#2C4A6E',   // the station dots
     active: '#203A58',   // the highlighted dot in focus mode
     deep:   '#1E3452',   // the hub label
-    muted:  '#6B7B7B',   // kicker, sub-line and lead questions
+    muted:  '#5A6A75',   // kicker, sub-line and lead questions
     line:   '#C7D2E0',   // faint guides
     flow:   '#AEBECF'    // the arrows on the arc
   },
@@ -111,6 +111,8 @@ Deliberately quiet, and sized to sit next to [reveal.js-hotspot](https://github.
 Respects `prefers-reduced-motion`. Without JavaScript the stations are plain readable blocks, so nothing is lost. Brand-free, no dependencies — its own CSS is included, no theme required.
 
 ## Changelog
+
+**1.1.1** — Colours aligned with the plugin family: the default `muted` grey is now `#5A6A75` (was `#6B7B7B`), the same secondary-text grey as Quiz and Sequence — a touch darker and easier to read.
 
 **1.1.0** — Print detection unified across the plugin family: every print rule now applies both in the browser print dialog and in reveal’s `?print-pdf` view, so the on-screen preview looks like the PDF; the print view is recognised the same way everywhere (`?print-pdf` or `view: 'print'`). Station texts, hub and loop note print in the shared type scale (`--print-*`; nothing below 16 px apart from numbers and the kicker).
 
