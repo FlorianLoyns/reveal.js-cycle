@@ -1,6 +1,6 @@
 {
   "name": "reveal.js-cycle",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Show a closed cycle instead of a linear sequence — the nursing process, feedback loops, vicious circles. Stations advance as native reveal.js fragments, and the entire loop stays visible.",
   "keywords": ["reveal","reveal.js","reveal-plugin","plugin","cycle","loop","circular","process","feedback","teaching","training","presentation"],
   "homepage": "https://github.com/florianloyns/reveal.js-cycle",

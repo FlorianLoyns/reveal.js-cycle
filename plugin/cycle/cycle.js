@@ -1,5 +1,5 @@
 /*!
- * reveal.js-cycle 1.1.0
+ * reveal.js-cycle 1.1.1
  * Show a closed cycle instead of a linear sequence — the nursing process,
  * feedback loops, vicious circles. The round counterpart to reveal.js-sequence:
  * the whole loop stays visible, stations advance as native reveal fragments.
@@ -165,7 +165,7 @@
         accent: c.accent || '#2C4A6E',
         active: c.active || '#203A58',
         deep: c.deep || '#1E3452',
-        muted: c.muted || '#6B7B7B',
+        muted: c.muted || '#5A6A75',
         line: c.line || '#C7D2E0',
         flow: c.flow || '#AEBECF'
       };
